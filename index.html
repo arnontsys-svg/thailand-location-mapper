@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thailand Location Mapper - คัดเลือกจังหวัด อำเภอ ตำบล</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🗺️ Thailand Location Mapper</h1>
+            <p>คัดเลือกจังหวัด อำเภอ ตำบล เพื่อดูพิกัดและแผนที่</p>
+        </header>
+
+        <div class="content">
+            <div class="form-section">
+                <h2>ข้อมูลสถานที่</h2>
+                
+                <div class="form-group">
+                    <label for="province">จังหวัด:</label>
+                    <select id="province" required>
+                        <option value="">-- เลือกจังหวัด --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="district">อำเภอ:</label>
+                    <select id="district" required disabled>
+                        <option value="">-- เลือกอำเภอ --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="subdistrict">ตำบล:</label>
+                    <select id="subdistrict" required disabled>
+                        <option value="">-- เลือกตำบล --</option>
+                    </select>
+                </div>
+
+                <div class="info-box" id="infoBox" style="display: none;">
+                    <h3>ข้อมูลพิกัด</h3>
+                    <p><strong>จังหวัด:</strong> <span id="infoProvince">-</span></p>
+                    <p><strong>อำเภอ:</strong> <span id="infoDistrict">-</span></p>
+                    <p><strong>ตำบล:</strong> <span id="infoSubdistrict">-</span></p>
+                    <p><strong>ละติจูด:</strong> <span id="infoLat">-</span></p>
+                    <p><strong>ลองจิจูด:</strong> <span id="infoLng">-</span></p>
+                    <button id="copyButton" class="copy-btn">📋 คัดลอกพิกัด</button>
+                </div>
+            </div>
+
+            <div class="map-section">
+                <h2>แผนที่</h2>
+                <div id="map"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="data/thailand.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
